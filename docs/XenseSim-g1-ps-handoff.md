@@ -1,5 +1,7 @@
 # XenseSim 双指从 G1-WS 换到 PS
 
+使用厂商 X-G1 UMI 夹爪装配的独立探针见 [X-G1 UMI 夹爪与 G1-PS](X-G1-UMI-integration.md)。本文其余运行步骤使用 Franka WS 机械装配。
+
 目标是复用发行包的 FemSensor 接口、使用 PS 的实际响应。G1-PS 是这里的用户称呼；请厂商确认它在 xensim 中的型号标识及与 XTac-UMI G1 指尖 GS-PS-01 的对应关系。现阶段未启用 PS，未更改 WS 默认值。
 
 ## 已核实的输入

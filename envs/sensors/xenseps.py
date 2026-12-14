@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 
 PADS = ("left_tactile", "right_tactile")
+WS_FIXTURE = "Franka xensews"
+XG1_FIXTURE = "xense-xg1-umi"
 WS_DIGESTS = {
     "3fd053c7046999bce2bbdfc21f9d0fbe09071e3a3d6246c4f682097c469b5b51",
     "2cd8f3b989f70d56965cdf70325f0ab2285986af8c72229253661f61a3948b8b",
@@ -37,6 +39,8 @@ def capture_profile(path):
     cfg = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(cfg, dict) or cfg.get("model") != "xenseps":
         raise ValueError("expected a JSON object with model=xenseps")
+    if cfg.get("mechanical_fixture", WS_FIXTURE) not in (WS_FIXTURE, XG1_FIXTURE):
+        raise ValueError("unknown PS profile mechanical_fixture")
     pads = cfg.get("pads")
     if not isinstance(pads, dict) or any(not isinstance(pads.get(p), dict) for p in PADS):
         raise ValueError("expected PS pads.left_tactile and pads.right_tactile objects")
@@ -130,6 +134,8 @@ def capture_id(cfg):
         geometry[key] = float(geometry[key])
     geometry["case_from_camera"] = [np.asarray(cfg["pads"][pad]["case_from_camera"], dtype=float).tolist()
                                     for pad in PADS]
+    if cfg.get("mechanical_fixture", WS_FIXTURE) != WS_FIXTURE:
+        geometry["mechanical_fixture"] = cfg["mechanical_fixture"]
     return profile_id(dict(model="xenseps", capture_version=CAPTURE_VERSION, **geometry))
 
 

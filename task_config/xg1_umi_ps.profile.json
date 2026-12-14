@@ -1,0 +1,41 @@
+{
+  "model": "xenseps",
+  "mechanical_fixture": "xense-xg1-umi",
+  "width_px": null,
+  "height_px": null,
+  "width_m": null,
+  "near_m": null,
+  "far_m": null,
+  "rest_depth_m": null,
+  "clip_min_m": null,
+  "clip_max_m": null,
+  "scale": null,
+  "nstep": null,
+  "hz": null,
+  "pads": {
+    "left_tactile": {
+      "fem_file": "../.cache/xenseps/model.npz",
+      "calibrate_file": "../.cache/xenseps/calibration.npz",
+      "case_from_camera": null,
+      "fem_options": {
+        "mesh_size": null,
+        "render_size": null,
+        "marker_row_col": null,
+        "marker_dx_dy_mm": null,
+        "marker_radius": null
+      }
+    },
+    "right_tactile": {
+      "fem_file": "../.cache/xenseps/model.npz",
+      "calibrate_file": "../.cache/xenseps/calibration.npz",
+      "case_from_camera": null,
+      "fem_options": {
+        "mesh_size": null,
+        "render_size": null,
+        "marker_row_col": null,
+        "marker_dx_dy_mm": null,
+        "marker_radius": null
+      }
+    }
+  }
+}

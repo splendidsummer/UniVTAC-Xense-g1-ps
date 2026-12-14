@@ -12,7 +12,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from envs.sensors.xenseps import (
-    CAPTURE_VERSION, PADS, capture_id, digest, fem_options, profile, profile_id, validate_clock,
+    CAPTURE_VERSION, PADS, WS_FIXTURE, XG1_FIXTURE, capture_id, digest, fem_options,
+    profile, profile_id, validate_clock,
 )
 
 
@@ -30,8 +31,14 @@ def load_capture(path, cfg):
             "depth_m", "hit_mask", "camera_pose_w", "object_pose_w", "step", "time_s"))
         metadata = dict(physics_dt=float(z["physics_dt"].item()), sample_hz=cfg["hz"],
                         object_name=str(z["object_name"].item()),
-                        episode_result=str(z["episode_result"].item()))
-    if metadata["episode_result"] not in ("success", "fail"):
+                        episode_result=str(z["episode_result"].item()),
+                        mechanical_fixture=str(z["mechanical_fixture"].item()) if "mechanical_fixture" in z
+                        else WS_FIXTURE)
+    fixture = metadata["mechanical_fixture"]
+    if fixture != cfg.get("mechanical_fixture", WS_FIXTURE):
+        raise ValueError(f"PS capture fixture does not match profile: {fixture}")
+    results = ("probe",) if fixture == XG1_FIXTURE else ("success", "fail")
+    if metadata["episode_result"] not in results:
         raise ValueError(f"refusing incomplete PS capture (episode_result={metadata['episode_result']})")
     validate_clock(steps, times, metadata["physics_dt"], cfg["hz"])
     n = steps.size
@@ -79,7 +86,7 @@ def replay(source, output, cfg, assets, make_sensor, pose):
         tmp = Path(tmpdir) / "partial.h5"
         with h5py.File(tmp, "w") as h:
             h.attrs.update(model="xenseps", backend="xensim.core.FemSensor",
-                           mechanical_fixture="Franka xensews", feedback_to_robot=False,
+                           feedback_to_robot=False,
                            force_units="unverified vendor units", profile_json=json.dumps(cfg),
                            profile_id=profile_id(cfg), capture_id=capture_id(cfg),
                            capture_version=CAPTURE_VERSION, capture_sha256=source_hash.hexdigest(),

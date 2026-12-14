@@ -148,8 +148,10 @@ class VendorWSCapture:
         self.is_ps = bool(task.cfg.vendor_ps_profile)
         hz = HZ
         if self.is_ps:
-            from .xenseps import CAPTURE_VERSION, capture_id, capture_profile
+            from .xenseps import CAPTURE_VERSION, WS_FIXTURE, capture_id, capture_profile
             cfg = capture_profile(task.cfg.vendor_ps_profile)
+            if cfg.get("mechanical_fixture", WS_FIXTURE) != WS_FIXTURE:
+                raise ValueError("the Franka WS camera cannot use an X-G1 UMI PS profile")
             self.directory = "vendor_ps"
             self.extra = dict(model="xenseps", capture_id=capture_id(cfg), capture_version=CAPTURE_VERSION,
                               sample_hz=cfg["hz"])
