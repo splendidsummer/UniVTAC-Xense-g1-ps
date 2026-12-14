@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "seed": 0,
+  "object": "plain",
+  "goal": [
+    0.39999970879135455,
+    0.08000042871387647,
+    0.0014864879713071349,
+    0.9999999988957843,
+    3.870936572056915e-05,
+    2.664614098002449e-05,
+    -5.425509901250577e-10
+  ],
+  "target_pose": [
+    0.4000005081755824,
+    0.0799992674329057,
+    0.01648648790505418,
+    0.999999998895784,
+    3.870936572052789e-05,
+    2.6646140979802446e-05,
+    -5.425511175776289e-10
+  ],
+  "final": [
+    0.3937133096965249,
+    0.08395674511081139,
+    0.014288115591243761,
+    0.9994750392016951,
+    0.0014047106247644964,
+    0.030968332379898822,
+    0.009414626409940095
+  ],
+  "body_names": [
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_link8",
+    "panda_hand",
+    "panda_leftfinger",
+    "panda_rightfinger",
+    "WristCamera",
+    "gelsight_mini_case_left",
+    "gelsight_mini_case_right"
+  ],
+  "simulation_hz": 120.0,
+  "stride": 2,
+  "link_quaternion": "xyzw",
+  "object_quaternion": "wxyz",
+  "renderer": "no optical sensors; simulated FEM and articulation states"
+}

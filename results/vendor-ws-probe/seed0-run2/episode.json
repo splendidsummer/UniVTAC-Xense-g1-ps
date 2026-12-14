@@ -1,0 +1,21 @@
+{
+  "episode_result": "success",
+  "seed": 0,
+  "object": "plain_prism",
+  "scene": "native Franka xensews, UniVTAC grasp_classify, UIPC/PhysX",
+  "body_names": [
+    "panda_link0",
+    "panda_link1",
+    "panda_link2",
+    "panda_link3",
+    "panda_link4",
+    "panda_link5",
+    "panda_link6",
+    "panda_link7",
+    "panda_link8",
+    "panda_hand",
+    "XenseWS_left",
+    "XenseWS_right",
+    "WristCamera"
+  ]
+}

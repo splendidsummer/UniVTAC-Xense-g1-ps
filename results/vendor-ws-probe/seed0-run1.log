@@ -1,0 +1,132 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaaclab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261214_093255.log
+2026-12-14T01:32:55Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [previous crash] preventing upload of minidump due to user opt-out: '/home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/4d61a561-f9fd-4e75-544276af-bffbd6a8.dmp'
+2026-12-14T01:32:55Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [previous crash] preventing upload of minidump due to user opt-out: '/home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/9acd4e55-3d4a-4a1a-4b4bc9ba-4f81f38b.dmp'
+2026-12-14T01:32:55Z [113ms] [Warning] [carb.crashreporter-breakpad.plugin] [previous crash] preventing upload of minidump due to user opt-out: '/home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/883161d9-5c0b-460c-36166dbd-e4ce252f.dmp'
+2026-12-14T01:32:55Z [124ms] [Warning] [carb.crashreporter-breakpad.plugin] [previous crash] preventing upload of minidump due to user opt-out: '/home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/f57b9497-8b39-4373-ec996187-81d49d18.dmp'
+2026-12-14T01:32:55Z [148ms] [Warning] [carb.crashreporter-breakpad.plugin] [previous crash] preventing upload of minidump due to user opt-out: '/home/holdon/miniconda3/envs/UniVTAC/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/0ca45d01-19f4-41a5-df041ab8-f73f930a.dmp'
+2026-12-14T01:32:59Z [3,415ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:32:59Z [3,415ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:32:59Z [3,468ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.112.07    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 23028   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 77ece89e.. |
+|     |                                  |        |     |            | 2         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 6.8.0-149-generic
+| Processor: Intel(R) Core(TM) Ultra 9 285K
+| Cores: 24 | Logical Cores: 24
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 63891 | Free Memory: 50787
+| Total Page/Swap (MB): 2047 | Free Page/Swap: 2047
+|---------------------------------------------------------------------------------------------|
+2026-12-14T01:33:00Z [5,129ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-14T01:33:00Z [5,136ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+2026-12-14T01:33:00Z [5,137ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+2026-12-14T01:33:01Z [6,160ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-14T01:33:12Z [16,453ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:33:12Z [16,453ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:33:12Z [17,018ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:33:12Z [17,018ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:33:12Z [17,029ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:33:12Z [17,029ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:33:13Z [17,528ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:33:13Z [17,528ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:33:13Z [17,530ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:33:13Z [17,530ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:33:13Z [17,532ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-14T01:33:13Z [17,532ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-14T01:33:14Z [18,640ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-14T01:33:15Z [19,741ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-14T01:33:43Z [47,971ms] [Warning] [tacex_uipc.envs.direct_uipc_rl_env] Seed not set for the environment. The environment creation may not be deterministic.
+2026-12-14T01:33:43Z [48,064ms] [Warning] [isaacsim.core.simulation_manager.impl.simulation_manager] CCD is not supported on GPU, ignoring request to enable it
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : None
+	Physics step-size     : 0.008333333333333333
+	Rendering step-size   : 0.008333333333333333
+	Environment step-size : 0.008333333333333333
+2026-12-14T01:33:46Z [50,716ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/green_pad'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+Initializing uipc objects /World/envs/env_.*/green_pad...
+USD mesh that is used for creating the UIPC Mesh:  /World/envs/env_0/green_pad/mesh
+Using precomputed mesh data; num_tet_points=31
+obj id of /World/envs/env_.*/green_pad: 1 
+2026-12-14T01:33:46Z [51,083ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/orange_pad'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+Initializing uipc objects /World/envs/env_.*/orange_pad...
+USD mesh that is used for creating the UIPC Mesh:  /World/envs/env_0/orange_pad/mesh
+Using precomputed mesh data; num_tet_points=32
+obj id of /World/envs/env_.*/orange_pad: 2 
+2026-12-14T01:33:46Z [51,225ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/rough_prism'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+Initializing uipc objects /World/envs/env_.*/rough_prism...
+USD mesh that is used for creating the UIPC Mesh:  /World/envs/env_0/rough_prism/mesh
+Using precomputed mesh data; num_tet_points=18427
+obj id of /World/envs/env_.*/rough_prism: 3 
+2026-12-14T01:33:47Z [51,543ms] [Warning] [isaaclab.sim.utils] Could not perform 'modify_mass_properties' on any prims under: '/World/envs/env_0/plain_prism'. This might be because of the following reasons:
+	(1) The desired attribute does not exist on any of the prims.
+	(2) The desired attribute exists on an instanced prim.
+		Discovered list of instanced prim paths: []
+Initializing uipc objects /World/envs/env_.*/plain_prism...
+USD mesh that is used for creating the UIPC Mesh:  /World/envs/env_0/plain_prism/mesh
+Using precomputed mesh data; num_tet_points=547
+obj id of /World/envs/env_.*/plain_prism: 4 
+Initializing uipc objects /World/envs/env_.*/Robot/XenseWS_gelpad_left...
+USD mesh that is used for creating the UIPC Mesh:  /World/envs/env_0/Robot/XenseWS_gelpad_left/mesh
+isaac_rigid_prim  /World/envs/env_.*/Robot/.*XenseWS_left
+Creating Uipc x Isaac attachments for /World/envs/env_.*/Robot/.*XenseWS_left
+2026-12-14T01:33:47Z [52,008ms] [Warning] [omni.physx.plugin] The rigid body at /World/envs/env_0/Robot/WristCamera has a possibly invalid inertia tensor of {1.0, 1.0, 1.0} and a negative mass, small sphere approximated inertia was used. Either specify correct values in the mass properties, or add collider(s) to any shape(s) that you wish to automatically compute mass properties for.
+[INFO]: Time taken for scene creation : 3.273408 seconds
+Traceback (most recent call last):
+  File "/home/holdon/Projects/UniVTAC/scripts/vendor_ws_physics_probe.py", line 83, in <module>
+    result = run()
+             ^^^^^
+  File "/home/holdon/Projects/UniVTAC/scripts/vendor_ws_physics_probe.py", line 63, in run
+    task = NoRTXTask(cfg, mode="collect")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/envs/grasp_classify.py", line 36, in __init__
+    super().__init__(cfg, mode, render_mode, **kwargs)
+  File "/home/holdon/Projects/UniVTAC/envs/_base_task.py", line 234, in __init__
+    super().__init__(cfg=cfg, render_mode=render_mode, **kwargs) # Full Render
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/envs/direct_uipc_rl_env.py", line 105, in __init__
+    self._setup_scene()
+  File "/home/holdon/Projects/UniVTAC/envs/_base_task.py", line 388, in _setup_scene
+    self._tactile_manager = TactileManager(self.cfg.robot.tactiles, self)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/envs/sensors/tactile.py", line 459, in __init__
+    self.tactiles = {
+                    ^
+  File "/home/holdon/Projects/UniVTAC/envs/sensors/tactile.py", line 460, in <dictcomp>
+    cfg.name: VisualTactileSensor(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/envs/sensors/tactile.py", line 304, in __init__
+    self.gelpad = UipcDeformableObject(self.cfg.gelpad_cfg, self.uipc_sim)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/objects/deformable/uipc_deformable_object.py", line 76, in __init__
+    super().__init__(cfg, uipc_sim)
+  File "/home/holdon/Projects/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/objects/uipc_object.py", line 144, in __init__
+    self.constraint: UipcIsaacAttachments = UipcIsaacAttachments(self.cfg.constraint_cfg, self)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/objects/constraints/uipc_isaac_attachments.py", line 132, in __init__
+    attachment_offsets, idx, rigid_prims, attachment_points_pos, obj_pos = self.compute_attachment_data(
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/holdon/Projects/UniVTAC/third_party/TacEx/source/tacex_uipc/tacex_uipc/objects/constraints/uipc_isaac_attachments.py", line 364, in compute_attachment_data
+    raise RuntimeError(
+RuntimeError: No UIPC attachment vertices found for /World/envs/env_.*/Robot/.*XenseWS_left. Provide calibrated attachment_point_indices or adjust the sweep radius.

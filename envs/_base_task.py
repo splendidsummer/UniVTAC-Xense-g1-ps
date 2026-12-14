@@ -190,6 +190,11 @@ class BaseTaskCfg(DirectRLEnvCfg):
     arm_damping: float | None = None
     """Optional arm damping; robot config supplies mode-specific default."""
     tactile_sensor_type:Literal['gsmini', 'xensews', 'gf225'] = 'gsmini'
+    # Opt in to the vendor-compatible, object-only orthographic depth exporter.
+    # A registered actor name or a public task attribute, e.g. "task:prism"
+    # (the active rigid actor selected by grasp_classify at each reset).
+    vendor_ps_profile: str | None = None  # Optional PS camera on the Franka WS mechanical fixture.
+    vendor_ws_actor: str | None = None
     tactile_optical_backend: Literal["taxim", "pix2pix"] = "taxim"
     """GelSight optical backend selected once when the environment starts."""
     tactile_data_types: list[str] = [
@@ -269,6 +274,10 @@ class BaseTask(UipcRLEnv):
         self._tactile_manager.setup()
         self._tactile_manager.set_debug_vis(self.cfg.debug_vis)
         self.set_debug_vis(self.cfg.debug_vis)
+        self._vendor_ws = None
+        if self.cfg.vendor_ws_actor is not None:
+            from .sensors.vendor_ws_capture import VendorWSCapture
+            self._vendor_ws = VendorWSCapture(self, self.cfg.vendor_ws_actor)
     
     def load_robot_and_sensors(
         self, cfg: BaseTaskCfg, mode: Literal['collect', 'eval'] = 'eval'
@@ -321,6 +330,12 @@ class BaseTask(UipcRLEnv):
             )
         else:
             raise ValueError(f'Unknown tactile sensor type: {cfg.tactile_sensor_type}')
+
+        if cfg.vendor_ws_actor is not None:
+            if cfg.tactile_sensor_type != 'xensews' or mode != 'collect':
+                raise ValueError("vendor_ws_actor requires xensews in collect mode")
+            from .sensors.vendor_ws_capture import bind_authored_gel_vertices
+            bind_authored_gel_vertices(cfg.robot)
 
         # Keep the resolved values visible in the task config and logs.
         cfg.arm_stiffness = cfg.robot.arm_stiffness
@@ -501,6 +516,8 @@ class BaseTask(UipcRLEnv):
         self._update_render()
 
         self._stabilize_and_calibrate_marker_references()
+        if self._vendor_ws is not None:
+            self._vendor_ws.begin()
         self.pre_move()
         self.in_pre_move = False
 
@@ -726,6 +743,8 @@ class BaseTask(UipcRLEnv):
         for _ in range(self._active_decimation):
             self.sim.step(render=False)
             self._physics_step_count += 1
+            if self._vendor_ws is not None:
+                self._vendor_ws.capture(self._physics_step_count)
 
         if render_freq or (self.mode == 'collect' and is_save and save_freq) or (is_save and video_freq) \
             or (self.mode == 'eval' and not self.in_pre_move):
@@ -812,6 +831,8 @@ class BaseTask(UipcRLEnv):
         return obs
     
     def clean_cache(self, mean_steps:float=0.0, result:str=None):
+        if self._vendor_ws is not None:
+            self._vendor_ws.finish(result or "unspecified")
         self.mean_steps = mean_steps
         if self.tmp_save_dir.exists():
             for f in self.tmp_save_dir.iterdir():
