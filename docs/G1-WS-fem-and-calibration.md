@@ -18,7 +18,7 @@ bash /home/holdon/Projects/UniVTAC/scripts/run_vendor_ws_pipeline.sh 0
 
 `0` 是抓取任务的随机种子。不用手动激活 Conda。脚本在 `results/vendor-ws-probe/` 下为每次运行创建新目录，结束时打印 `Video:` 和 `Tactile data:` 的完整路径。更多运行环境和机器人配置见 [G1-WS 配置与运行流程](G1-WS-grasp-config-and-run.md)。
 
-已有 seed 0 回合的记录为抓取成功，合成视频包含机械臂与左右指触觉，共 82 帧、30 fps：[同步视频](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/robot-and-touch.mp4) · [触觉 HDF5](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/vendor.h5) · [回合记录](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/episode.json)。
+已有 seed 0 回合的记录为抓取成功，合成视频包含机械臂与左右指触觉，共 82 帧、30 fps：[同步视频](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/robot-and-touch.mp4) · [回合记录](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/episode.json)。触觉 HDF5 不随仓库分发；重新运行上面的命令即可生成。
 
 ## `g1-ws.npz`：凝胶网格与有限元矩阵
 

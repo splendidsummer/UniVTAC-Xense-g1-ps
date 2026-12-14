@@ -41,6 +41,11 @@ encoder/**/*.pth
 encoder/**/*.log
 /logs
 
+/results/**/*.h5
+/results/**/*.hdf5
+/results/**/*.npz
+/results/**/*.npy
+
 policy/T3/**/*.pt
 policy/T3/outputs
 policy/T3/checkpoints

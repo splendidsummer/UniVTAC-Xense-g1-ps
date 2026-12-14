@@ -11,7 +11,7 @@ cd /home/holdon/Projects/UniVTAC
 bash scripts/run_vendor_ws_pipeline.sh 0
 ```
 
-每次运行都会在 `results/vendor-ws-probe/` 下创建新目录。结束时，终端的 `Video:` 指向机器人与两指触觉的同步视频，`Tactile data:` 指向 HDF5。已有 seed 0 回合可以直接查看：[同步视频](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/robot-and-touch.mp4) · [触觉数据](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/vendor.h5) · [回合记录](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/episode.json)。
+每次运行都会在 `results/vendor-ws-probe/` 下创建新目录。结束时，终端的 `Video:` 指向机器人与两指触觉的同步视频，`Tactile data:` 指向 HDF5。仓库保留 seed 0 的[同步视频](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/robot-and-touch.mp4)和[回合记录](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/episode.json)；HDF5 和中间 NPZ 由本机运行生成。
 
 ## 型号在哪里选
 
@@ -54,7 +54,7 @@ sensor = FemSensor(
 
 ## 核对输出
 
-已记录的 seed 0 回合抓取的是 `plain_prism`，任务判定为 `success`；[回放日志](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/xensesim.log)记录左右指各 82 帧。[实际输出 vendor.h5](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/vendor.h5) 中记录了 `backend=xensim.core.FemSensor`、`model=g1-ws`。**本次没有加载 G1-PS 模型；只改配置名称或视频标签不会改变实际加载的模型。**
+已记录的 seed 0 回合抓取的是 `plain_prism`，任务判定为 `success`；[回放日志](../results/vendor-ws-probe/pipeline-seed0-tedh1dgO/xensesim.log)记录左右指各 82 帧。运行生成的 `vendor.h5` 记录 `backend=xensim.core.FemSensor`、`model=g1-ws`。**本次没有加载 G1-PS 模型；只改配置名称或视频标签不会改变实际加载的模型。**
 
 以下四个数据集的前两维为时间和指尖，指尖顺序读 `pad_names`：
 
@@ -65,13 +65,13 @@ sensor = FemSensor(
 | `marker_native` | `(82, 2, 20, 11, 3)` | 每指 20 × 11 个标记点的厂商原始输出。 |
 | `force_native` | `(82, 2, 700, 3)` | 每指 700 个节点的三分量输出。厂商示例未注明力单位，不能把它当作夹持力的牛顿真值。 |
 
-从仓库根目录执行下面的只读命令，可核对已有回合。检查新运行时，把文件名换成终端 `Tactile data:` 打印的路径。
+运行流程后，把下面的路径换成终端 `Tactile data:` 打印的实际路径，即可只读核对当次回合。
 
 ```bash
-/home/holdon/miniconda3/envs/UniVTAC/bin/python - <<'PY'
+/home/holdon/miniconda3/envs/UniVTAC/bin/python - "/path/to/vendor.h5" <<'PY'
 import h5py
-path = "results/vendor-ws-probe/pipeline-seed0-tedh1dgO/vendor.h5"
-with h5py.File(path, "r") as f:
+import sys
+with h5py.File(sys.argv[1], "r") as f:
     print(f.attrs["backend"], f.attrs["model"], f.attrs["runtime"])
     print(f["pad_names"].asstr()[:].tolist(), len(f["step"]))
     for key in ("image_native", "depth_mm", "marker_native", "force_native"):
